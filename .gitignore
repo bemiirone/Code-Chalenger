@@ -1,4 +1,7 @@
 
+libs/shared/src/**/*.js
+libs/shared/src/**/*.js.map
+
 .nx/installation
 .nx/cache
 .nx/workspace-data

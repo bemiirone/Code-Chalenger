@@ -24,7 +24,6 @@ export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, ne
     catchError((err) => {
       if (AUTH_ERRORS.includes(err.error)) {
         router.navigate(['/auth/login']);
-        return throwError(() => err);
       }
       return next(req);
     }),

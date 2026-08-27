@@ -41,7 +41,7 @@ export class LoginComponent {
     });
 
     this.auth0.error$.subscribe((err) => {
-      if (err) {
+      if (err && !['Missing Refresh Token'].some(msg => err.message?.includes(msg))) {
         this.error.set(err.message || 'An authentication error occurred.');
       }
     });

@@ -197,30 +197,3 @@ Submission
   ├── score, feedback
   └── status              pending | scored
 ```
-
----
-
-## Running Locally
-
-```bash
-# Prerequisites: MongoDB running, Redis running, .env configured (see .env.example)
-
-npx nx serve client   # → http://localhost:4200
-npx nx serve api      # → http://localhost:3000/api
-                      #   Swagger: http://localhost:3000/api/docs
-
-# Seed challenges (requires MONGODB_URI + AI provider key in .env)
-npx ts-node scripts/seed-challenges.ts
-```
-
-## View the app online
-
-<https://code-challenger.nsmultimedia.co.uk>
-
----
-
-## Polyglot Readiness
-
-Adding a new language (e.g. Python) requires **only**:
-1. Seeding new `Challenge` documents with `language: "python"`
-2. No code changes — the `language` field drives editor mode, scoring prompt, and version constraints throughout the entire stack
